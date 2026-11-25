@@ -1,5 +1,9 @@
 from datetime import date
 from workday import WorkDay
+from calculations import date_range
+from calculations import sunday_rule
+
+print(date_range(date(2026, 11, 25), date(2026, 11, 25)))
 
 days = {}
 
@@ -10,7 +14,4 @@ def add_time(days, work_date, minutes):
     else:
         days[work_date].minutes += minutes
 
-
-add_time(days, date.today(), 15)
-add_time(days, date.today(), 45)
-print(days[date.today()].format_time())
+add_time(days, date(2026, 11, 22), 300)
