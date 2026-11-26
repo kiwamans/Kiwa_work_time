@@ -56,9 +56,10 @@ def weekly_stats(days):
     while week_start <= today:
         week_end = min(today, week_start + timedelta(days=6))
         total, average = sum_and_avg_per_day_by_period(days, week_start, week_end)
-        result.append((week_start, total, average))
+        result.append((week_start, total, average, week_end))
         week_start += timedelta(weeks=1)
     return result
+
 
 # Функция переводит поданные ей минуты в формат "12 ч 12 мин"
 def minutes_to_text(minutes):

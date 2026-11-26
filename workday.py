@@ -8,3 +8,6 @@ class WorkDay:
     def format_time(self):
         hours, rest = divmod(self.minutes, 60)
         return f'{hours} ч {rest} мин'
+
+
+TITLE_OF_DAY = ("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")

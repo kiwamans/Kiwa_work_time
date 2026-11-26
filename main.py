@@ -1,10 +1,9 @@
 from datetime import date
 from workday import WorkDay
-from calculations import sum_and_avg_per_day_by_period
-from calculations import get_monday
-from calculations import weekly_stats
+from calculations import weekly_stats, sunday_rule
 from calculations import minutes_to_text
-
+from calculations import date_range
+from workday import TITLE_OF_DAY
 
 
 def add_time(days, work_date, minutes):
@@ -13,16 +12,21 @@ def add_time(days, work_date, minutes):
     else:
         days[work_date].minutes += minutes
 
+
 days = {}
 add_time(days, date(2026, 11, 22), 300)
 add_time(days, date(2026, 11, 23), 10)
 add_time(days, date(2026, 11, 24), 15)
 
-# total, average = sum_and_avg_per_day_by_period(days, date(2026, 11, 22), date(2026, 11, 25))
-# print(total)
-# print(average)
-#
-# print(get_monday(date(2026, 11, 22)))
 
-for date, summ, avg in weekly_stats(days):
-    print(f'Неделя с {date.strftime("%d.%m.%y")}: всего: {minutes_to_text(summ)}, среднее: {minutes_to_text(avg)}')
+
+for start_date, summ, avg, end_date in weekly_stats(days):
+    for day in date_range(start_date, end_date):
+        if sunday_rule(day, days):
+            if day in days:
+                minutes = days[day].minutes
+            else:
+                minutes = 0
+            print(TITLE_OF_DAY[day.weekday()], day.strftime("%d.%m.%y"),minutes_to_text(minutes))
+    print(f'Неделя с {start_date.strftime("%d.%m.%y")} по {end_date.strftime("%d.%m.%y")} : всего: {minutes_to_text(summ)}, среднее: {minutes_to_text(avg)}')
+
