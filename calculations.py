@@ -1,3 +1,4 @@
+from collections import defaultdict
 from datetime import timedelta
 
 
@@ -22,8 +23,8 @@ def sunday_rule(work_date, days):
             return False
 
 
-# Считает среднее время работы за указанный период, учитывая правило Воскресенья
-def average_per_day_by_period(days, start_period, end_period):
+# Считает cумму и среднее время работы за указанный период, учитывая правило Воскресенья
+def sum_and_avg_per_day_by_period(days, start_period, end_period):
     total_minutes = 0
     total_counted_days = 0
     date_range_list = date_range(start_period, end_period)
@@ -33,7 +34,7 @@ def average_per_day_by_period(days, start_period, end_period):
             if day in days:
                 total_minutes += days[day].minutes
     if total_counted_days == 0:
-        return None
+        return total_minutes, None
     else:
-        return total_minutes / total_counted_days
-
+        avg_per_day = total_minutes / total_counted_days
+        return total_minutes, avg_per_day
