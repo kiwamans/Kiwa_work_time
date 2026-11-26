@@ -1,7 +1,8 @@
-from collections import defaultdict
 from datetime import timedelta
+from datetime import date
 
 
+# Создаёт список со ВСЕМИ датама в указанном диапазоне, независимо от введённых данных
 def date_range(start, end):
     result = []
     current_date = start
@@ -38,3 +39,23 @@ def sum_and_avg_per_day_by_period(days, start_period, end_period):
     else:
         avg_per_day = total_minutes / total_counted_days
         return total_minutes, avg_per_day
+
+
+# Получаем понедельник
+def get_monday(day):
+    return day - timedelta(days=day.weekday())
+
+
+# Создаём список со статистикой на каждую неделю
+def weekly_stats(days):
+    if not days:
+        return []
+    week_start = get_monday(min(days))
+    today = date.today()
+    result = []
+    while week_start <= today:
+        week_end = min(today, week_start + timedelta(days=6))
+        total, average = sum_and_avg_per_day_by_period(days, week_start, week_end)
+        result.append((week_start, total, average))
+        week_start += timedelta(weeks=1)
+    return result

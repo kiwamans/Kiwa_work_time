@@ -1,6 +1,8 @@
 from datetime import date
 from workday import WorkDay
 from calculations import sum_and_avg_per_day_by_period
+from calculations import get_monday
+from calculations import weekly_stats
 
 
 
@@ -15,6 +17,11 @@ add_time(days, date(2026, 11, 22), 300)
 add_time(days, date(2026, 11, 23), 10)
 add_time(days, date(2026, 11, 24), 15)
 
-total, average = sum_and_avg_per_day_by_period(days, date(2026, 11, 22), date(2026, 11, 25))
-print(total)
-print(average)
+# total, average = sum_and_avg_per_day_by_period(days, date(2026, 11, 22), date(2026, 11, 25))
+# print(total)
+# print(average)
+#
+# print(get_monday(date(2026, 11, 22)))
+
+for week in weekly_stats(days):
+    print(week)
