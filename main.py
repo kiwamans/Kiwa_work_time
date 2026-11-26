@@ -3,6 +3,7 @@ from workday import WorkDay
 from calculations import sum_and_avg_per_day_by_period
 from calculations import get_monday
 from calculations import weekly_stats
+from calculations import minutes_to_text
 
 
 
@@ -23,5 +24,5 @@ add_time(days, date(2026, 11, 24), 15)
 #
 # print(get_monday(date(2026, 11, 22)))
 
-for week in weekly_stats(days):
-    print(week)
+for date, summ, avg in weekly_stats(days):
+    print(f'Неделя с {date.strftime("%d.%m.%y")}: всего: {minutes_to_text(summ)}, среднее: {minutes_to_text(avg)}')

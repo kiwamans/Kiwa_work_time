@@ -59,3 +59,12 @@ def weekly_stats(days):
         result.append((week_start, total, average))
         week_start += timedelta(weeks=1)
     return result
+
+# Функция переводит поданные ей минуты в формат "12 ч 12 мин"
+def minutes_to_text(minutes):
+    if minutes is None:
+        return "-"
+    else:
+        minutes = round(minutes)
+        hours, rest = divmod(minutes, 60)
+        return f'{hours} ч {rest} мин'
