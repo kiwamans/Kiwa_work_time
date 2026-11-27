@@ -1,7 +1,7 @@
 import json
-
-import workday
-
+import os
+from datetime import date
+from workday import WorkDay
 
 def save_data(days, filename):
     data = []
@@ -9,15 +9,17 @@ def save_data(days, filename):
         data.append({'date': day.work_date.isoformat(), 'minutes': day.minutes})
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(data, f)
-    # with open("filename.json", "r", encoding="utf-8") as f:
 
-#
-# data = [{"name": "Аня", "score": 5}, {"name": "Борис", "score": 7}]
-#
-# with open("example.json", "w", encoding="utf-8") as f:
-#     json.dump(data, f)
-#
-# with open("example.json", "r", encoding="utf-8") as f:
-#     loaded = json.load(f)
-#
-# print(loaded[1]["name"])   # Аня
+
+def load_data(filename):
+    if not os.path.exists(filename):
+        return {}
+    with open(filename, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+    days = {}
+    for card in loaded:
+        work_date = date.fromisoformat(card["date"])
+        days[work_date] = WorkDay(work_date, card["minutes"])
+    return days
+
+
