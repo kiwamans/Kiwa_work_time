@@ -69,3 +69,14 @@ def minutes_to_text(minutes):
         minutes = round(minutes)
         hours, rest = divmod(minutes, 60)
         return f'{hours} ч {rest} мин'
+
+def to_minutes(hours_text, minutes_text):
+    hours = 0
+    minutes = 0
+    if hours_text.strip() != "":
+        hours = int(hours_text)
+    if minutes_text.strip() != "":
+        minutes = int(minutes_text)
+    if hours < 0 or minutes < 0:
+        raise ValueError("Время не может быть отрицательным")
+    return hours * 60 + minutes
