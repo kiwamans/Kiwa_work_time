@@ -1,3 +1,4 @@
 .idea
 .venv
 __pycache__
+work_days.json
