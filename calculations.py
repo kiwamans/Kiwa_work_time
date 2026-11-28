@@ -1,5 +1,6 @@
 from datetime import timedelta
 from datetime import date
+from workday import WorkDay
 
 
 # Создаёт список со ВСЕМИ датама в указанном диапазоне, независимо от введённых данных
@@ -70,6 +71,7 @@ def minutes_to_text(minutes):
         hours, rest = divmod(minutes, 60)
         return f'{hours} ч {rest} мин'
 
+
 def to_minutes(hours_text, minutes_text):
     hours = 0
     minutes = 0
@@ -80,3 +82,14 @@ def to_minutes(hours_text, minutes_text):
     if hours < 0 or minutes < 0:
         raise ValueError("Время не может быть отрицательным")
     return hours * 60 + minutes
+
+
+def add_time(days, work_date, minutes):
+    if work_date not in days:
+        days[work_date] = WorkDay(work_date, minutes)
+    else:
+        days[work_date].minutes += minutes
+
+
+def set_time(days, work_date, minutes):
+    days[work_date] = WorkDay(work_date, minutes)
