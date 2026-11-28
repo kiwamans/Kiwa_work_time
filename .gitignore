@@ -1,5 +1,5 @@
 .idea
-.venv
+.venv*
 __pycache__
 work_days.json
-ExpeRIMENTS.py
+settings.json

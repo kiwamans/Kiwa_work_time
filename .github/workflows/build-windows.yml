@@ -1,0 +1,29 @@
+name: Build Windows exe
+
+# Запускается вручную: вкладка Actions -> Build Windows exe -> Run workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install libraries
+        run: pip install wxPython pyinstaller
+
+      - name: Build exe
+        run: pyinstaller --onefile --windowed --name Kiwa_work_time main.py
+
+      - name: Save the result
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kiwa_work_time-windows
+          path: dist/Kiwa_work_time.exe

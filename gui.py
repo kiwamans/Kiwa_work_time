@@ -3,6 +3,8 @@
 Расчёты лежат в calculations.py, работа с файлами в storage.py.
 Здесь только то, что видит и нажимает пользователь.
 """
+import os
+import sys
 from datetime import date
 
 import wx
@@ -16,8 +18,15 @@ from storage import (load_data, save_data,
                      load_period_start, save_period_start)
 from workday import TITLE_OF_DAY
 
-FILENAME = "work_days.json"
-SETTINGS_FILENAME = "settings.json"
+def app_folder():
+    """Папка с данными: рядом с собранным .exe или рядом с gui.py."""
+    if getattr(sys, "frozen", False):          # запущена собранная версия
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+FILENAME = os.path.join(app_folder(), "work_days.json")
+SETTINGS_FILENAME = os.path.join(app_folder(), "settings.json")
 
 # Цвета (R, G, B). Меняй здесь.
 BG_COLOR = (244, 245, 247)
@@ -184,7 +193,7 @@ class MainFrame(wx.Frame):
         tree = wx.dataview.TreeListCtrl(self.panel, style=wx.dataview.TL_SINGLE)
         tree.AppendColumn("Неделя / день", width=260)
         tree.AppendColumn("Всего", width=130, align=wx.ALIGN_RIGHT)
-        tree.AppendColumn("Среднее в день за неделю", width=150, align=wx.ALIGN_RIGHT)
+        tree.AppendColumn("Среднее в день", width=150, align=wx.ALIGN_RIGHT)
         tree.Bind(wx.dataview.EVT_TREELIST_SELECTION_CHANGED, self.on_select)
         return tree
 
