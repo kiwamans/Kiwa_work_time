@@ -3,3 +3,6 @@
 __pycache__
 work_days.json
 settings.json
+build/
+dist/
+*.spec
